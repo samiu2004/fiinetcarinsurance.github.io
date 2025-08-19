@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Car Emergency Kit – Partner Promotion</title>
+  <meta name="description" content="Be prepared on the road. Learn what’s inside a quality car emergency kit and claim yours on the next page." />
+  <style>
+    :root{
+      --bg:#0b1220; /* deep navy */
+      --panel:#0f172a; /* card */
+      --text:#e5e7eb; /* light */
+      --muted:#9aa4b2;
+      --accent:#ff6b00; /* safety orange */
+      --accent-2:#ffd166; /* warm highlight */
+      --ok:#22c55e;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;height:100%;}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(255,107,0,.18), transparent),
+                  radial-gradient(1000px 500px at 120% 20%, rgba(255,209,102,.15), transparent),
+                  #0a0f1c;
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1080px, 100%); margin-inline:auto; padding: clamp(16px, 3vw, 28px);}
+
+    /* --- Header --- */
+    .nav{position:sticky;top:0;z-index:30;background:rgba(10,15,28,.7);backdrop-filter: blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:.6rem;align-items:center;font-weight:700;font-size:clamp(18px,2vw,22px)}
+    .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px rgba(255,107,0,.8)}
+    .nav-cta{display:none}
+
+    /* --- Hero --- */
+    .hero{position:relative; overflow:hidden;}
+    .hero::before{content:"";position:absolute;inset:-40%;background: conic-gradient(from 180deg at 50% 50%, rgba(255,107,0,.14), rgba(255,209,102,.08), rgba(255,107,0,.16), transparent 65%);
+      animation: swirl 18s linear infinite;filter: blur(60px);opacity:.7;}
+    @keyframes swirl{to{transform:rotate(1turn)}}
+    .hero-grid{display:grid;grid-template-columns: 1.1fr .9fr;gap: clamp(18px, 3vw, 36px);align-items:center}
+    .hero h1{font-size: clamp(28px, 5vw, 48px);line-height:1.12;margin:0 0 .5rem;font-weight:800}
+    .hero p.sub{color:var(--muted);margin:0 0 1rem}
+    .badges{display:flex;flex-wrap:wrap;gap:10px;margin: 12px 0 20px}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:13px}
+    .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px rgba(34,197,94,.8)}
+
+    .panel{background:var(--panel);border:1px solid rgba(255,255,255,.08); border-radius:18px; padding: clamp(16px,2.5vw,24px); box-shadow: 0 10px 30px rgba(0,0,0,.35)}
+
+    .cta{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:14px 22px;border-radius:14px;background: linear-gradient(135deg, var(--accent), #ff8f3a);
+      color:#111;font-weight:800; letter-spacing:.2px; text-transform:uppercase; box-shadow: 0 10px 24px rgba(255,107,0,.35), inset 0 1px 0 rgba(255,255,255,.3);
+      transition: transform .12s ease, box-shadow .2s ease;}
+    .cta:hover{transform: translateY(-1px); box-shadow: 0 18px 34px rgba(255,107,0,.5), inset 0 1px 0 rgba(255,255,255,.35)}
+    .cta:active{transform: translateY(0)}
+    .mini{font-size:12px;opacity:.88;text-transform:none;color:var(--muted);margin-top:8px}
+
+    /* --- Features --- */
+    .section{padding: clamp(24px, 6vw, 56px) 0}
+    .section h2{font-size: clamp(22px, 3.8vw, 34px); margin:0 0 12px}
+    .grid{display:grid;grid-template-columns: repeat(12, 1fr); gap: clamp(12px, 2.5vw, 24px)}
+    .col-4{grid-column: span 4}
+    .col-6{grid-column: span 6}
+    .col-8{grid-column: span 8}
+    .feature{background:var(--panel);border-radius:16px;border:1px solid rgba(255,255,255,.08);padding:18px}
+    .feature h3{margin:0 0 6px;font-size: clamp(16px, 2.5vw, 20px)}
+    .muted{color:var(--muted)}
+
+    /* --- Steps --- */
+    .steps{counter-reset: step}
+    .step{position:relative;padding-left:56px}
+    .step::before{counter-increment: step;content:counter(step);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-weight:800}
+
+    /* --- Sticky mobile bar --- */
+    .sticky-bar{position:sticky;bottom:0;z-index:40;background:rgba(10,15,28,.85);backdrop-filter: blur(8px);border-top:1px solid rgba(255,255,255,.08);padding:10px}
+    .sticky-inner{display:flex;gap:10px;align-items:center;justify-content:space-between}
+
+    /* --- FAQ --- */
+    details{background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px}
+    summary{cursor:pointer;font-weight:600}
+
+    /* --- Footer --- */
+    footer{color:var(--muted);font-size:13px;border-top:1px dashed rgba(255,255,255,.12);padding:24px 0 60px}
+
+    /* --- Responsive --- */
+    @media (max-width: 960px){
+      .hero-grid{grid-template-columns: 1fr}
+      .nav-cta{display:inline-flex}
+      .col-6, .col-8{grid-column: span 12}
+      .col-4{grid-column: span 6}
+    }
+    @media (max-width: 640px){
+      .col-4{grid-column: span 12}
+      .step{padding-left:52px}
+      .step::before{width:36px;height:36px;border-radius:10px}
+    }
+
+    /* subtle click pulse for CTA */
+    .pulse{position:relative}
+    .pulse::after{content:"";position:absolute;inset:-6px;border-radius:16px;border:2px solid rgba(255,107,0,.55);opacity:0;}
+    .pulse.active::after{animation: ring .6s ease-out}
+    @keyframes ring{from{opacity:1;transform:scale(.92)}to{opacity:0;transform:scale(1.12)}}
+  </style>
+</head>
+<body>
+  <!-- Compliance (not visible to users): No incent, quality traffic only. -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><span class="dot"></span> RoadReady Kit</div>
+      <a class="cta nav-cta pulse" data-role="cta" href="#">Claim My Kit</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Be Ready for the Unexpected — <span style="color:var(--accent-2)">Car Emergency Kit</span></h1>
+          <p class="sub">Everything you need for roadside surprises in one compact kit. Learn what’s inside, why it matters, and claim yours on the next page.</p>
+          <div class="badges">
+            <span class="badge"><span class="dot"></span> Secure partner checkout</span>
+            <span class="badge">24/7 availability</span>
+            <span class="badge">Mobile & desktop optimized</span>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">
+            <a class="cta pulse" data-role="cta" href="#">Get My Emergency Kit</a>
+            <span class="mini">You’ll be redirected to our partner site to review details.</span>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <h3 style="margin-top:0">What’s inside a typical kit*</h3>
+            <ul class="muted" style="margin:0 0 10px 18px">
+              <li>Jumper cables & safety gloves</li>
+              <li>Reflective warning triangle</li>
+              <li>LED flashlight (batteries)</li>
+              <li>Basic first‑aid supplies</li>
+              <li>Multi‑tool & duct tape</li>
+              <li>Tow strap & poncho</li>
+            </ul>
+            <p class="muted" style="font-size:12px;margin:0">*Contents may vary by supplier. See next page for the current offer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid">
+          <div class="feature col-4">
+            <h3>Compact & Organized</h3>
+            <p class="muted">A portable case keeps tools tidy so you can find what you need fast.</p>
+          </div>
+          <div class="feature col-4">
+            <h3>Everyday Peace of Mind</h3>
+            <p class="muted">From dead batteries to tire issues, be prepared for common roadside hiccups.</p>
+          </div>
+          <div class="feature col-4">
+            <h3>Great for Every Driver</h3>
+            <p class="muted">Perfect for new drivers, commuters, and road‑trip enthusiasts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>How it works</h2>
+        <div class="grid steps">
+          <div class="feature col-4 step">
+            <h3>Click “Get My Kit”</h3>
+            <p class="muted">We’ll forward you to our trusted partner to continue.</p>
+          </div>
+          <div class="feature col-4 step">
+            <h3>Review Offer Details</h3>
+            <p class="muted">Check current availability, kit contents, and terms on the next page.</p>
+          </div>
+          <div class="feature col-4 step">
+            <h3>Complete Securely</h3>
+            <p class="muted">Submit your info on the partner site to finalize your request.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Common questions</h2>
+        <div class="grid">
+          <div class="col-6">
+            <details open>
+              <summary>Is this an official brand promotion?</summary>
+              <p class="muted">This page is an informational pre‑landing. You’ll complete your request on a partner website. Trademarks are property of their respective owners.</p>
+            </details>
+          </div>
+          <div class="col-6">
+            <details>
+              <summary>Is there a time limit?</summary>
+              <p class="muted">Availability can change. If you’re interested, continue now to review the latest details and secure your spot.</p>
+            </details>
+          </div>
+          <div class="col-6">
+            <details>
+              <summary>Will I see the exact kit before I continue?</summary>
+              <p class="muted">Yes—contents, pricing, and requirements are shown on the partner page so you can make an informed choice.</p>
+            </details>
+          </div>
+          <div class="col-6">
+            <details>
+              <summary>Is my information safe?</summary>
+              <p class="muted">The next page uses secure, encrypted forms handled directly by the offer partner.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sticky-bar">
+      <div class="container sticky-inner">
+        <div style="display:flex;gap:10px;align-items:center">
+          <strong>Ready to continue?</strong>
+          <span class="muted" id="timer" aria-live="polite"></span>
+        </div>
+        <a class="cta pulse" data-role="cta" href="#">Claim My Kit Securely</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="yr"></span> RoadReady. Independent informational page. This site is not endorsed by nor affiliated with any specific insurer. All trademarks belong to their respective owners.</p>
+      <p><a href="#">Privacy</a> · <a href="#">Terms</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // === Config ===
+    const OFFER_BASE = "https://finnetpartners.o18a.com/c?o=21744777&m=24464&a=695247&aff_click_id="; // REQUIRED
+    const TRACKING_PIXEL_URL = null; // Optional: e.g., "https://your-tracker.example/pixel"
+
+    // === Utilities ===
+    const qs = new URLSearchParams(location.search);
+    function randomHex(len=16){
+      const bytes = crypto.getRandomValues(new Uint8Array(len));
+      return Array.from(bytes, b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    function resolveClickId(){
+      return qs.get('aff_click_id') || qs.get('click_id') || qs.get('cid') || qs.get('s1') || randomHex(12);
+    }
+
+    const clickId = resolveClickId();
+    const finalUrl = OFFER_BASE + encodeURIComponent(clickId);
+
+    // Wire up all CTA buttons
+    const ctas = document.querySelectorAll('[data-role="cta"]');
+    ctas.forEach(btn=>{
+      btn.setAttribute('href', finalUrl);
+      btn.addEventListener('click', (e)=>{
+        // Pulse ring
+        btn.classList.remove('active');
+        void btn.offsetWidth; // reflow
+        btn.classList.add('active');
+
+        // Optional: fire your tracking pixel
+        if(TRACKING_PIXEL_URL){
+          const img = new Image(1,1);
+          const delim = TRACKING_PIXEL_URL.includes('?') ? '&' : '?';
+          img.src = TRACKING_PIXEL_URL + delim + 'cid=' + encodeURIComponent(clickId) + '&t=' + Date.now();
+          img.alt = '';
+          img.style.position='absolute';img.style.left='-9999px';
+          document.body.appendChild(img);
+        }
+      });
+    });
+
+    // UI niceties: simple session countdown
+    const elTimer = document.getElementById('timer');
+    let remaining = 10 * 60; // 10 minutes
+    function tick(){
+      const m = String(Math.floor(remaining/60)).padStart(2,'0');
+      const s = String(remaining%60).padStart(2,'0');
+      elTimer.textContent = `Session hold: ${m}:${s}`;
+      if(remaining>0){ remaining--; setTimeout(tick, 1000); }
+      else{ elTimer.textContent = 'Session active'; }
+    }
+    tick();
+
+    // Footer year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Expose for debugging
+    console.log('[Prelander] clickId=', clickId, 'finalUrl=', finalUrl);
+  </script>
+</body>
+</html>
